@@ -1,0 +1,47 @@
+# Visual equivalent of the Terraform agent, action group, and alias.
+# This file is not deployed. It was not run through cfn-lint or a
+# CloudFormation change set. Property names below match the
+# AWS::Bedrock::Agent, AWS::Bedrock::AgentAlias, and AWS::Lambda::Permission
+# resources as used with the same fields as the Terraform resources
+# (AgentName, FoundationModel, action group Lambda ARN, source ARN).
+# Confirm them on the CloudFormation resource pages before you use this file.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Read-only sketch of a Bedrock Agent. Do not deploy from this course.
+
+Parameters:
+  FoundationModelId:
+    Type: String
+    Default: anthropic.claude-v2
+    Description: Same caveat as the Terraform variable. Replace with a model you can invoke.
+  AgentRoleArn:
+    Type: String
+    Description: ARN of the Bedrock agent service role. Create it first. This template does not create the role.
+  LambdaArn:
+    Type: String
+    Description: ARN of the action group Lambda.
+
+Resources:
+  Agent:
+    Type: AWS::Bedrock::Agent
+    Properties:
+      AgentName: agentify-example-agent
+      AgentResourceRoleArn: !Ref AgentRoleArn
+      FoundationModel: !Ref FoundationModelId
+      Instruction: You are a read-only operations assistant. Use tools for facts and do not claim you changed infrastructure.
+      IdleSessionTTLInSeconds: 600
+      AutoPrepare: true
+
+  Alias:
+    Type: AWS::Bedrock::AgentAlias
+    Properties:
+      AgentId: !Ref Agent
+      AgentAliasName: live
+      Description: Example alias. Do not deploy this template from the course.
+
+  AllowBedrockInvoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref LambdaArn
+      Action: lambda:InvokeFunction
+      Principal: bedrock.amazonaws.com
+      SourceArn: !GetAtt Agent.AgentArn

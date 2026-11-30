@@ -1,0 +1,53 @@
+# EXAMPLE ONLY. This file is not in .github/workflows and CI does not run it.
+# It shows an OIDC deploy you would review before you ever enable it.
+# Action tags below were the latest GitHub releases on 30 Nov 2026.
+# Pin them again when you copy this file. Do not add it to this repo's CI.
+
+name: example-deploy-agentcore
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/example-github-deploy
+          aws-region: us-east-1
+      - uses: hashicorp/setup-terraform@v4.0.1
+      - name: Plan only
+        working-directory: course/11-deploy-to-aws/terraform/agentcore
+        run: |
+          terraform init -backend=false
+          terraform plan -out=plan.tfplan
+
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: production-approval
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/example-github-deploy
+          aws-region: us-east-1
+      - uses: docker/setup-buildx-action@v4.4.1
+      - uses: docker/build-push-action@v7.4.0
+        with:
+          context: course/11-deploy-to-aws/terraform/agentcore
+          platforms: linux/arm64
+          push: false
+          tags: example.dkr.ecr.us-east-1.amazonaws.com/agentify-example:local
+      - uses: hashicorp/setup-terraform@v4.0.1
+      - name: Apply only after the environment reviewers approve
+        working-directory: course/11-deploy-to-aws/terraform/agentcore
+        run: |
+          terraform init -backend=false
+          terraform apply -auto-approve

@@ -51,7 +51,14 @@ Terms used in this course. Definitions match how the late-2026 libraries in this
 | Knowledge Bases | Bedrock's managed retrieval. The local stand-in is Chroma. |
 | Guardrails (Bedrock) | A Bedrock policy for content and PII. The local stand-in is the code in `guardrails.py` plus the tool allowlist. |
 | AgentCore | AWS's runtime for agents you bring in your own framework. Runtime, memory, gateway, identity, observability. Nothing here creates it. |
-| AgentCore Gateway | Turns APIs into MCP tools with auth. The local stand-in is a stdio MCP server. |
+| AgentCore Gateway | Turns APIs into MCP tools with auth. The local stand-in is a stdio MCP server. Terraform: `aws_bedrockagentcore_gateway` and `aws_bedrockagentcore_gateway_target`. |
+| AgentCore Runtime | The managed process that runs your container. Terraform: `aws_bedrockagentcore_agent_runtime`. The attributes are `agent_runtime_id` and `agent_runtime_arn`, not `id`. |
+| Workload identity | An AgentCore identity object (`aws_bedrockagentcore_workload_identity`). It is not a Cognito user pool. Inbound callers still use IAM or a JWT authorizer. |
+| Bedrock Agent | A managed agent: AWS runs the loop. You attach action groups, a knowledge base, and a guardrail. Terraform: `aws_bedrockagent_agent`. |
+| Action group | A Bedrock Agent tool, usually a Lambda plus an OpenAPI schema. Terraform: `aws_bedrockagent_agent_action_group`. `agent_version` is `DRAFT` until you alias it. |
+| Agent alias | A stable id for a prepared agent version. Terraform: `aws_bedrockagent_agent_alias`. Invoke with `bedrock-agent-runtime` `invoke_agent`. |
+| Knowledge base association | The link from an agent to a knowledge base. The resource is `aws_bedrockagent_agent_knowledge_base_association`, not `aws_bedrockagent_agent_knowledge_base`. |
+| S3 Vectors | A vector index in S3. Terraform: `aws_s3vectors_vector_bucket` and `aws_s3vectors_index`. A Knowledge Base selects it with `storage_configuration.type = "S3_VECTORS"`. |
 | SageMaker | AWS training and hosting for models you train. Classic MLOps. Agents in this course call a ready-made model, so SageMaker stays background knowledge. |
 | MLflow | Open-source experiment tracking and a model registry. Useful when you train or fine-tune. Not required to run this agent. |
 

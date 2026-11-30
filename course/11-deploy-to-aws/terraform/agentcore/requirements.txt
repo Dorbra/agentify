@@ -1,0 +1,3 @@
+# Installed only inside an image you build yourself. Not installed by the course.
+bedrock-agentcore
+langchain-aws

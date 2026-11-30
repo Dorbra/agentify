@@ -1,0 +1,35 @@
+# OpenAPI 3 schema for one read-only action group operation.
+# Bedrock Agents accept this document in api_schema.payload (JSON or YAML)
+# or from S3. See the action group resource docs.
+openapi: "3.0.0"
+info:
+  title: Ops assistant CI status
+  version: "1.0.0"
+  description: Read-only lookup. The Lambda behind this path must not change infrastructure.
+paths:
+  /ci-status:
+    get:
+      operationId: getCiStatus
+      summary: Return the latest GitHub Actions conclusion for a public repo.
+      description: Read-only. repo is owner/name.
+      parameters:
+        - name: repo
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Public repository as owner/name.
+      responses:
+        "200":
+          description: Latest run summary.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  repo:
+                    type: string
+                  conclusion:
+                    type: string
+                  url:
+                    type: string

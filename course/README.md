@@ -10,6 +10,7 @@ A hands-on path from "an LLM returns text" to a small ops agent you can trace, t
 | 4 | [05](05-tools-and-mcp/README.md) | Expose read-only tools over MCP and an allowlisted kubectl |
 | 5 | [06](06-observability/README.md), [07](07-evals/README.md) | Read a trace and fail a change when the tool trajectory regresses |
 | 6 | [08](08-production-llmops/README.md), [09](09-aws-mapping/README.md), [10](10-capstone/README.md) | Package the agent, name the AWS counterpart of each box, and walk the capstone |
+| later | [11](11-deploy-to-aws/README.md) | Read a Bedrock Agent and an AgentCore deploy. Do not apply it. |
 
 Start at [module 00](00-setup-and-safety/README.md). The code you build toward lives in [`ops-agent/`](../ops-agent/).
 

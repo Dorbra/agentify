@@ -150,4 +150,4 @@ That process exits with an error whose message says Bedrock is not enabled and p
 
 ## What comes next
 
-[Module 10](../10-capstone/README.md) walks the seven milestones in order and tells you what "done" looks like on the laptop. It is a checklist, not a new framework.
+[Module 10](../10-capstone/README.md) walks the seven milestones in order and tells you what "done" looks like on the laptop. It is a checklist, not a new framework. [Module 11](../11-deploy-to-aws/README.md) is the same map with Terraform resource names. It is read-only. Do not apply it from this repo.

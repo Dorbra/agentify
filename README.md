@@ -58,8 +58,9 @@ Start the course at [module 00](course/00-setup-and-safety/README.md). It has th
 | [08](course/08-production-llmops/README.md) | Image, CI, guardrails, injection | 2 to 3 hours | Milestone M7: the offline gate and a container without weights |
 | [09](course/09-aws-mapping/README.md) | Bedrock, AgentCore, SageMaker | 1.5 to 2 hours | The map, and a model factory that refuses Bedrock |
 | [10](course/10-capstone/README.md) | Ops Assistant, all seven milestones | 3 to 4 hours | One path from question to trace to test |
+| [11](course/11-deploy-to-aws/README.md) | Deploy to AWS, read only | 3 to 4 hours | A Bedrock Agent and an AgentCore runtime, reviewed as Terraform. Nothing is applied. |
 
-Weeks, if you want them: 00–02, then 03, then 04, then 05, then 06–07, then 08–10.
+Weeks, if you want them: 00–02, then 03, then 04, then 05, then 06–07, then 08–10. Module 11 is a later reading. It does not deploy anything.
 
 ## Safety
 
@@ -80,7 +81,7 @@ Docker Desktop is free for personal use, education, non-commercial open source, 
 agentify/
 ├── README.md                 # this file
 ├── docs/glossary.md
-├── course/                   # modules 00 to 10
+├── course/                   # modules 00 to 11 (11 is read-only AWS)
 ├── ops-agent/                # the assistant
 │   ├── pyproject.toml
 │   ├── uv.lock

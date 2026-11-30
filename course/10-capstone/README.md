@@ -128,4 +128,4 @@ You have the list already, in each module. The three worth rereading now that th
 
 ## What comes next
 
-Use the agent on fictional incidents until the traces bore you. Then, in a work account, with a reviewed IAM policy, the model line is the swap in module 09. The tools and the evals are what you take with you. The cleanup commands are at the end of [module 00](../00-setup-and-safety/README.md).
+Use the agent on fictional incidents until the traces bore you. Then read [module 11](../11-deploy-to-aws/README.md) as a design review. It shows the Terraform for a Bedrock Agent and for AgentCore, and it does not apply either one. The model line is still the swap in module 09. The cleanup commands for the laptop lab are at the end of [module 00](../00-setup-and-safety/README.md).
