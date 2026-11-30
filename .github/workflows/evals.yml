@@ -20,11 +20,12 @@ jobs:
       run:
         working-directory: ops-agent
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      # Full tags: astral-sh/setup-uv publishes v10.4.0 and has no floating v10 tag.
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Install dependencies
         run: uv sync --frozen --extra dev --extra tracing
       - name: Unit tests and offline evals
