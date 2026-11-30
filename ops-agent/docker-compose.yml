@@ -1,0 +1,8 @@
+# Local tracing UI only. The model stays in the native Ollama app so a Mac
+# can use Metal. Do not add an Ollama service here: Docker on macOS has no GPU.
+services:
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    ports:
+      - "127.0.0.1:6006:6006"
+      - "127.0.0.1:4317:4317"

@@ -1,0 +1,28 @@
+# Secrets and local lab state
+.env
+.kube/
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Agent lab artifacts
+.chroma/
+*.sqlite
+*.sqlite3
+.langgraph_api/
+checkpoints.sqlite
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

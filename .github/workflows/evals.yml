@@ -1,0 +1,34 @@
+# Offline unit tests and trajectory evals.
+# A public GitHub-hosted runner has no GPU and a small disk budget. Pulling
+# Qwen and running it on CPU is slow and easy to time out, so CI uses the
+# scripted stand-in in ops_agent/scripted.py. That stand-in checks the agent
+# loop, the allowlists, and the graders. It does not measure model quality.
+# Measure the model on your machine:
+#   OLLAMA_LIVE=1 OLLAMA_MODEL=qwen3:1.7b uv run pytest evals/test_live.py -q
+name: agent-evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ops-agent
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10
+      - name: Install dependencies
+        run: uv sync --frozen --extra dev --extra tracing
+      - name: Unit tests and offline evals
+        run: uv run pytest -q
+        env:
+          OPS_AGENT_EMBEDDINGS: hash
+          OPS_AGENT_PROVIDER: scripted

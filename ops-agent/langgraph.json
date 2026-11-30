@@ -1,0 +1,9 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./src/ops_agent/agent.py:graph",
+    "explicit": "./src/ops_agent/graph.py:graph",
+    "approval": "./src/ops_agent/hitl.py:graph"
+  },
+  "env": ".env"
+}
