@@ -49,7 +49,8 @@ Start the course at [module 00](course/00-setup-and-safety/README.md). It has th
 | --- | --- | --- | --- |
 | [00](course/00-setup-and-safety/README.md) | Setup and safety on a work Mac | 1 hour | A shell that cannot see work AWS credentials or a work kube context |
 | [01](course/01-llm-fundamentals/README.md) | Tokens, sampling, structured output, tool JSON | 2 to 3 hours | You can explain a tool call as a request your process executes |
-| [02](course/02-first-agent/README.md) | The agent loop and `create_agent` | 2 to 3 hours | Milestone M1: a CLI agent with one CI tool |
+| [01b](course/01b-harness-from-scratch/README.md) | An agent and a harness, written by hand | 1.5 to 2 hours | A system prompt, three local tools, and a loop you can read in one file |
+| [02](course/02-first-agent/README.md) | The same loop inside `create_agent` | 2 to 3 hours | Milestone M1: a CLI agent with one CI tool |
 | [03](course/03-langgraph/README.md) | State, edges, checkpoints, approval | 3 to 4 hours | Milestones M2 and M5: a visible graph and a paused restart |
 | [04](course/04-rag-and-memory/README.md) | Chunking, Chroma, memory | 3 to 4 hours | Milestone M3: runbook search with sources |
 | [05](course/05-tools-and-mcp/README.md) | MCP and an allowlisted kubectl | 2 to 3 hours | Milestone M4: a local MCP server and a read-only cluster tool |
@@ -60,7 +61,7 @@ Start the course at [module 00](course/00-setup-and-safety/README.md). It has th
 | [10](course/10-capstone/README.md) | Ops Assistant, all seven milestones | 3 to 4 hours | One path from question to trace to test |
 | [11](course/11-deploy-to-aws/README.md) | Deploy to AWS, read only | 3 to 4 hours | A Bedrock Agent and an AgentCore runtime, reviewed as Terraform. Nothing is applied. |
 
-Weeks, if you want them: 00–02, then 03, then 04, then 05, then 06–07, then 08–10. Module 11 is a later reading. It does not deploy anything.
+Weeks, if you want them: 00, 01, 01b, and 02, then 03, then 04, then 05, then 06–07, then 08–10. Week 1 is the long one because it includes the from-scratch harness. Module 11 is a later reading. It does not deploy anything.
 
 ## Safety
 
@@ -81,7 +82,7 @@ Docker Desktop is free for personal use, education, non-commercial open source, 
 agentify/
 ├── README.md                 # this file
 ├── docs/glossary.md
-├── course/                   # modules 00 to 11 (11 is read-only AWS)
+├── course/                   # modules 00 to 11, plus 01b (11 is read-only AWS)
 ├── ops-agent/                # the assistant
 │   ├── pyproject.toml
 │   ├── uv.lock

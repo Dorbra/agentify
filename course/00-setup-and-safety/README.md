@@ -125,7 +125,7 @@ Install the macOS app from [ollama.com/download](https://ollama.com/download). T
 ollama pull qwen3:8b
 ```
 
-Module 02 runs without this pull, using the scripted stand-in.
+Modules 01b and 02 run without this pull. Both use a scripted stand-in.
 
 ## Verify it works
 

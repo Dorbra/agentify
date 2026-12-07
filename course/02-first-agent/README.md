@@ -18,7 +18,7 @@ Anthropic's [Building effective agents](https://www.anthropic.com/research/build
 
 ## Prerequisites
 
-- Modules [00](../00-setup-and-safety/README.md) and [01](../01-llm-fundamentals/README.md).
+- Modules [00](../00-setup-and-safety/README.md), [01](../01-llm-fundamentals/README.md), and [01b](../01b-harness-from-scratch/README.md). You have run the harness in scripted mode.
 - `uv sync --extra dev --extra tracing` already done in `ops-agent/`.
 
 ## The idea
@@ -32,6 +32,8 @@ flowchart TD
   tools --> model
   model -->|no tool call| stop[Final answer]
 ```
+
+That diagram is the script in [module 01b](../01b-harness-from-scratch/README.md). `run_loop` walks the arrows and keeps the message list. `create_agent` builds the same arrows as a LangGraph graph, so the message list, the tool node, and the stop rule are no longer code you maintain. The system prompt and the allowlist stay yours.
 
 Same shape as a worker that pulls a queue: the message is the job, the tool is a side effect you already authorized, the next message is the result. The new part is that the worker picks the job from a menu instead of a fixed YAML list.
 
