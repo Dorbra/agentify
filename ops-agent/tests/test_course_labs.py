@@ -14,6 +14,7 @@ LABS = [
     "course/01-llm-fundamentals/lab/approx_tokens.py",
     "course/01-llm-fundamentals/lab/schema_demo.py",
     "course/01-llm-fundamentals/lab/live_sample.py",
+    "course/01b-harness-from-scratch/lab/run_harness.py",
     "course/03-langgraph/lab/show_graph.py",
     "course/03-langgraph/lab/checkpoint_demo.py",
     "course/04-rag-and-memory/lab/search_once.py",

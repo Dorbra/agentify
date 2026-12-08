@@ -153,4 +153,4 @@ uv run pytest tests/test_ci_tool.py -q
 
 ## What comes next
 
-[Module 02](../02-first-agent/README.md) puts this dispatch inside `create_agent`, so the model decides whether a tool is needed. You already know what the model is asking for when it does.
+[Module 01b](../01b-harness-from-scratch/README.md) writes the loop around this dispatch: a system prompt, three local tools, and a stop, with no framework. [Module 02](../02-first-agent/README.md) then hands that same loop to `create_agent`. You already know what the model is asking for when it does.

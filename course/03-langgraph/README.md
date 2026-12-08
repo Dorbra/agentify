@@ -35,7 +35,7 @@ flowchart TD
 
 `MessagesState` holds the conversation. Returning `{"messages": [new]}` appends, because the state uses a reducer (`add_messages`), the way a list in a pipeline accumulates artifacts instead of replacing them. `tools_condition` reads the last assistant message and chooses the `tools` node or the end.
 
-`build_explicit_graph` is the same policy as `create_agent`, written out so you can see it. `langgraph.json` exposes both: `agent` is `create_agent`, `explicit` is this graph.
+`build_explicit_graph` is the same policy as `create_agent` and as the `for` loop in [module 01b](../01b-harness-from-scratch/README.md), written out so you can see the nodes. `langgraph.json` exposes both: `agent` is `create_agent`, `explicit` is this graph.
 
 ### Checkpoints
 

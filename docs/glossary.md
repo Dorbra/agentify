@@ -5,6 +5,7 @@ Terms used in this course. Definitions match how the late-2026 libraries in this
 | Term | Meaning |
 | --- | --- |
 | Agent | A model in a loop. Each turn it may return a tool call. Your code runs the tool, appends the result, and calls the model again until it stops. |
+| Harness | The program around the model: the system prompt, the tool menu, the loop that calls the model and runs tools, and the stop. `create_agent` is a harness. Module 01b writes a small one by hand. |
 | Workflow | A path your code chooses in advance. More predictable than an agent, because the model does not pick the next step. |
 | Tool calling | The model returns a function name and JSON arguments. Your process executes them. The model does not run the function itself. |
 | ReAct | The reason, act, observe cycle behind most tool-calling agents. |
